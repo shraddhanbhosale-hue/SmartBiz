@@ -1,5 +1,6 @@
 
 import os
+import traceback
 
 from django.contrib.auth import get_user_model
 from django.db import transaction
@@ -26,21 +27,20 @@ class GoogleLoginView(APIView):
 
     def post(self, request):
         credential = request.data.get("credential")
-
         client_id = os.getenv("GOOGLE_CLIENT_ID")
 
-        # Check Google Client ID configuration
+        # Check Google Client ID
         if not client_id:
             print("GOOGLE LOGIN ERROR: Client ID is missing")
 
             return Response(
-                {"detail": "Google Client ID is not configured on the server."},
+                {"detail": "Google Client ID is not configured."},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 
         client_id = client_id.strip()
 
-        # Safe debugging information
+        # Safe debugging logs
         print("GOOGLE CLIENT ID EXISTS:", bool(client_id))
         print("GOOGLE CLIENT ID LENGTH:", len(client_id))
         print(
@@ -49,8 +49,6 @@ class GoogleLoginView(APIView):
         )
 
         if not client_id.endswith(".apps.googleusercontent.com"):
-            print("GOOGLE LOGIN ERROR: Invalid Client ID format")
-
             return Response(
                 {"detail": "Invalid Google Client ID configuration."},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -127,7 +125,7 @@ class GoogleLoginView(APIView):
                 # Generate JWT tokens
                 refresh = RefreshToken.for_user(user)
 
-            print("GOOGLE LOGIN SUCCESS:", email)
+            print("GOOGLE LOGIN SUCCESS")
 
             return Response(
                 {
@@ -145,8 +143,8 @@ class GoogleLoginView(APIView):
             )
 
         except ValueError as error:
-            # Google token verification errors
             print("GOOGLE TOKEN VERIFICATION ERROR:", str(error))
+            traceback.print_exc()
 
             return Response(
                 {
@@ -156,8 +154,8 @@ class GoogleLoginView(APIView):
             )
 
         except Exception as error:
-            # Other backend errors
             print("GOOGLE LOGIN ERROR:", str(error))
+            traceback.print_exc()
 
             return Response(
                 {
