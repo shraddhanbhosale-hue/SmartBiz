@@ -10,19 +10,21 @@ import { AppSettingsProvider } from "./context/AppSettingsContext";
 import "./index.css";
 import "./responsive.css";
 
-// Temporary Google Client ID check
-console.log(
-  "Google Client ID loaded:",
-  Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID)
-);
+// Google OAuth debugging
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
-ReactDOM.createRoot(
-  document.getElementById("root")
-).render(
+console.log("Google Client ID exists:", Boolean(GOOGLE_CLIENT_ID));
+console.log("Google Client ID value:", GOOGLE_CLIENT_ID || "MISSING");
+
+if (!GOOGLE_CLIENT_ID) {
+  console.error(
+    "Google OAuth Error: VITE_GOOGLE_CLIENT_ID is missing. Check Vercel Environment Variables."
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <GoogleOAuthProvider
-      clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || ""}
-    >
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID || ""}>
       <BrowserRouter>
         <AppSettingsProvider>
           <App />
