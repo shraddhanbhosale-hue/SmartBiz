@@ -8,3 +8,6 @@ gunicorn
 python-dotenv
 
 django-cors-headers
+
+psycopg[binary]
+
