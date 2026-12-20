@@ -1,0 +1,219 @@
+/* =========================================================
+   SmartBiz – Responsive layer
+   Loaded LAST in main.jsx, so it overrides earlier CSS.
+
+   Breakpoints
+     <= 800px  tablet / phone : sidebar becomes a slide-in drawer
+     <= 600px  phone          : tighter spacing, 2-column stat cards
+     <= 340px  small phone    : single-column stat cards
+   ========================================================= */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- New elements: hidden on desktop ---------- */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.navbar .menu-toggle {
+  display: none !important;
+}
+
+.sidebar-close,
+.sidebar-overlay {
+  display: none;
+}
+
+@keyframes overlayFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* =========================================================
+   <= 800px : tablet & phone
+   ========================================================= */
+@media (max-width: 800px) {
+  /* ----- Hamburger button ----- */
+  .navbar .menu-toggle {
+    display: inline-flex !important;
+    flex-shrink: 0;
+  }
+
+  /* ----- Sidebar -> slide-in drawer ----- */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: 270px;
+    max-width: 82vw;
+    padding: 25px 18px;
+    transform: translateX(-100%);
+    visibility: hidden; /* keeps off-screen links out of tab order */
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  }
+
+  /* index.css hides these at <=800px for the old icon-only strip: restore them */
+  .logo h2,
+  .menu-heading,
+  .sidebar-footer {
+    display: block;
+  }
+
+  .menu-item span {
+    display: inline;
+  }
+
+  .menu-item {
+    justify-content: flex-start;
+    padding: 13px 12px; /* comfortable touch target */
+  }
+
+  .sidebar a:hover,
+  .sidebar .nav-item:hover {
+    transform: none; /* no sideways nudge on touch */
+  }
+
+  .logo {
+    margin-bottom: 28px;
+  }
+
+  .sidebar-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 18, 0.5);
+    z-index: 900;
+    animation: overlayFade 0.25s ease;
+  }
+
+  /* ----- Navbar ----- */
+  .navbar {
+    padding: 10px 14px;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .navbar h2 {
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .navbar-left > div {
+    min-width: 0;
+  }
+
+  /* Navbar.css sets display:flex with higher specificity than index.css's
+     old "hide on small screens" rule, so it never actually hid. Hide it here. */
+  .navbar .search-box {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .navbar .icon-button {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  /* Profile dropdown must never be wider than the screen */
+  .navbar .profile-dropdown {
+    width: min(270px, calc(100vw - 24px)) !important;
+  }
+
+  /* ----- Page spacing ----- */
+  .dashboard-content,
+  .page-content,
+  .products-page,
+  .inventory-page,
+  .sales-page,
+  .reports-page,
+  .settings-page {
+    padding: 16px;
+  }
+
+  /* ----- Forms: 16px stops iOS Safari zooming in when a field is focused ----- */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Never let a fixed width push the page sideways */
+  .sales-overview,
+  .inventory-search-wrapper,
+  .products-search {
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
+   <= 600px : phone
+   ========================================================= */
+@media (max-width: 600px) {
+  /* Subtitle takes too much room on a phone header */
+  .navbar p {
+    display: none;
+  }
+
+  /* Dashboard: two compact cards per row instead of one huge card per row */
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card h2 {
+    font-size: 22px;
+  }
+
+  .sales-overview {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   <= 340px : very small phones
+   ========================================================= */
+@media (max-width: 340px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

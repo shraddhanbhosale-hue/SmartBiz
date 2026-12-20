@@ -1,0 +1,341 @@
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(46, 139, 111, 0.14), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(31, 58, 52, 0.12), transparent 45%),
+    linear-gradient(155deg, #f2fbf7 0%, #eaf6f0 52%, #dff1e8 100%);
+}
+
+/* Soft animated ambient orbs */
+.login-orb {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(18px);
+  opacity: 0.7;
+}
+
+.login-orb--one {
+  width: 300px;
+  height: 300px;
+  top: -70px;
+  left: -60px;
+  background: radial-gradient(circle, rgba(46, 139, 111, 0.28), rgba(46, 139, 111, 0));
+  animation: floatOrbA 11s ease-in-out infinite;
+}
+
+.login-orb--two {
+  width: 260px;
+  height: 260px;
+  right: -50px;
+  bottom: -60px;
+  background: radial-gradient(circle, rgba(31, 58, 52, 0.22), rgba(31, 58, 52, 0));
+  animation: floatOrbB 13s ease-in-out infinite;
+}
+
+.login-orb--three {
+  width: 180px;
+  height: 180px;
+  top: 62%;
+  left: 18%;
+  background: radial-gradient(circle, rgba(110, 203, 168, 0.34), rgba(110, 203, 168, 0));
+  animation: floatOrbC 9s ease-in-out infinite;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  padding: 42px 34px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)),
+    conic-gradient(
+      from var(--border-angle),
+      #1f3a34 0deg,
+      #2e8b6f 95deg,
+      #7ed8b5 180deg,
+      #2e8b6f 275deg,
+      #1f3a34 360deg
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    0 20px 45px rgba(23, 45, 40, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  text-align: center;
+  animation:
+    cardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both,
+    borderSpin 6s linear infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 26px 56px rgba(23, 45, 40, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.login-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #2e8b6f 0%, #1f3a34 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 24px rgba(31, 58, 52, 0.24);
+  animation: logoPulse 4.5s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.login-card:hover .login-logo {
+  transform: scale(1.04);
+}
+
+.login-card h1 {
+  margin: 0;
+  color: #16332c;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  margin: 8px 0 0;
+  color: #2e8b6f;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.login-description {
+  color: #5c756f;
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 18px 0 28px;
+}
+
+/* Single clean border — no wrapper box around Google's button */
+.google-login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  transition: transform 0.2s ease;
+}
+
+.google-login-container:hover {
+  transform: translateY(-1px);
+}
+
+.login-loading {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #1f3a34;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.login-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(46, 139, 111, 0.25);
+  border-top-color: #2e8b6f;
+  animation: spin 0.75s linear infinite;
+}
+
+.login-error {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  font-size: 13px;
+  animation: shakeSoft 0.35s ease;
+}
+
+.login-footer {
+  margin: 28px 0 0;
+  color: #6d857f;
+  font-size: 12px;
+}
+
+@keyframes borderSpin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    box-shadow: 0 12px 24px rgba(31, 58, 52, 0.24);
+  }
+  50% {
+    box-shadow: 0 14px 30px rgba(46, 139, 111, 0.34);
+  }
+}
+
+@keyframes floatOrbA {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(24px, 28px) scale(1.06);
+  }
+}
+
+@keyframes floatOrbB {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-26px, -22px) scale(1.08);
+  }
+}
+
+@keyframes floatOrbC {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(16px, -18px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shakeSoft {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 32px 22px;
+    border-radius: 18px;
+  }
+
+  .login-card h1 {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-orb,
+  .login-card,
+  .login-logo,
+  .login-spinner,
+  .login-error {
+    animation: none !important;
+  }
+}
+
+
+
+
+
+
+
+
+/* Subtle dotted mint canvas behind the orbs */
+.login-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(31, 58, 52, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 82%);
+  animation: gridShift 24s linear infinite;
+}
+
+.login-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(46, 139, 111, 0.22);
+  pointer-events: none;
+}
+
+.login-ring--one {
+  width: 420px;
+  height: 420px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ringPulse 9s ease-in-out infinite;
+}
+
+.login-ring--two {
+  width: 620px;
+  height: 620px;
+  top: 50%;
+  left: 50%;
+  border-style: dashed;
+  border-color: rgba(31, 58, 52, 0.12);
+  transform: translate(-50%, -50%);
+  animation: ringSpin 38s linear infinite;
+}
+
+@keyframes gridShift {
+  0% { background-position: 0 0; }
+  100% { background-position: 48px 48px; }
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.45; }
+  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.85; }
+}
+
+@keyframes ringSpin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}

@@ -1,0 +1,373 @@
+
+/* ===== INVENTORY PAGE ===== */
+
+.inventory-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px;
+  background: #f8f9fb;
+  color: #202124;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.inventory-page * {
+  box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+
+.inventory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.inventory-header h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 7px;
+  color: #171717;
+}
+
+.inventory-header p {
+  font-size: 13px;
+  color: #777;
+  margin: 0;
+}
+
+.inventory-action-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* ===== STATISTICS ===== */
+
+.inventory-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.inventory-stat-card {
+  background: white;
+  border: 1px solid #e9e9e9;
+  border-radius: 12px;
+  padding: 21px;
+  min-height: 125px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+}
+
+.inventory-stat-card svg {
+  color: #555;
+  margin-bottom: 13px;
+}
+
+.inventory-stat-card p {
+  color: #777;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.inventory-stat-card h3 {
+  color: #171717;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ===== SECTIONS ===== */
+
+.inventory-section {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+}
+
+.inventory-section h3 {
+  font-size: 17px;
+  font-weight: 650;
+  color: #222;
+  margin: 0 0 7px;
+}
+
+.inventory-subtitle {
+  font-size: 12px;
+  color: #888;
+  margin: 0 0 22px;
+}
+
+/* ===== UPDATE STOCK FORM ===== */
+
+.inventory-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.inventory-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inventory-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #444;
+}
+
+.inventory-field input,
+.inventory-field select {
+  width: 100%;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  transition: border 0.2s;
+}
+
+.inventory-field input:focus,
+.inventory-field select:focus {
+  border-color: #333;
+}
+
+.inventory-submit {
+  height: 43px;
+  padding: 0 20px;
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  align-self: end;
+  transition: background 0.2s;
+}
+
+.inventory-submit:hover {
+  background: #444;
+}
+
+.inventory-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== TOOLBAR & SEARCH ===== */
+
+.inventory-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.inventory-toolbar h3 {
+  margin: 0 0 7px;
+}
+
+.inventory-toolbar .inventory-subtitle {
+  margin: 0;
+}
+
+.inventory-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 280px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #777;
+  background: white;
+}
+
+.inventory-search {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #333;
+}
+
+/* ===== TABLE ===== */
+
+.inventory-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #eee;
+  border-radius: 9px;
+}
+
+.inventory-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background: white;
+}
+
+.inventory-table thead {
+  background: #f7f7f7;
+}
+
+.inventory-table th {
+  padding: 16px 18px;
+  color: #666;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inventory-table td {
+  padding: 17px 18px;
+  color: #444;
+  font-size: 13px;
+  border-top: 1px solid #eee;
+}
+
+.inventory-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.inventory-empty {
+  text-align: center;
+  padding: 35px !important;
+  color: #999 !important;
+}
+
+/* ===== STOCK STATUS ===== */
+
+.inventory-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.inventory-status.in-stock {
+  background: #e9f7ee;
+  color: #21834a;
+}
+
+.inventory-status.low-stock {
+  background: #fff4dc;
+  color: #a66a00;
+}
+
+.inventory-status.out-of-stock {
+  background: #fdeaea;
+  color: #c0392b;
+}
+
+/* ===== MOVEMENT HISTORY ===== */
+
+.movement-in,
+.movement-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.movement-in {
+  color: #21834a;
+}
+
+.movement-out {
+  color: #c0392b;
+}
+
+/* ===== ALERT MESSAGES ===== */
+
+.inventory-message {
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.inventory-message.error {
+  background: #fdeaea;
+  color: #b42318;
+}
+
+.inventory-message.success {
+  background: #e9f7ee;
+  color: #21834a;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 1000px) {
+  .inventory-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .inventory-page {
+    padding: 16px;
+  }
+
+  .inventory-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inventory-form {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inventory-search-wrapper {
+    width: 100%;
+  }
+
+  .inventory-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .inventory-stat-card {
+    padding: 15px;
+  }
+
+  .inventory-stat-card h3 {
+    font-size: 22px;
+  }
+
+  .inventory-section {
+    padding: 16px;
+  }
+}

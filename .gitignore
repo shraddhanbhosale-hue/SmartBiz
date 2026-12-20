@@ -1,0 +1,30 @@
+
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# React
+node_modules/
+dist/
+
+# Django
+staticfiles/
+media/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Local database
+*.sqlite3

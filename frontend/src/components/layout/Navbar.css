@@ -1,0 +1,310 @@
+
+
+
+/* Clean Single-Pill Search Bar */
+.navbar .search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  min-width: 190px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(31, 58, 52, 0.18);
+  box-shadow: 0 2px 8px rgba(23, 45, 40, 0.05);
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar .search-box:focus-within {
+  background: #ffffff;
+  border-color: #2e8b6f;
+  box-shadow: 0 0 0 3px rgba(46, 139, 111, 0.14);
+}
+
+.navbar .search-box svg {
+  color: #4f6b63;
+  flex-shrink: 0;
+}
+
+.navbar .search-box input,
+.navbar .search-box input:focus {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  font-size: 0.92rem;
+  color: #16332c;
+}
+
+.navbar .search-box input::placeholder {
+  color: #6b847d;
+}
+
+/* Dark Theme */
+body.dark-theme .navbar .search-box,
+[data-theme="dark"] .navbar .search-box {
+  background: rgba(20, 35, 30, 0.92);
+  border-color: rgba(110, 203, 168, 0.24);
+}
+
+body.dark-theme .navbar .search-box input,
+[data-theme="dark"] .navbar .search-box input {
+  color: #e6f2ee;
+}
+
+body.dark-theme .navbar .search-box svg,
+[data-theme="dark"] .navbar .search-box svg {
+  color: #98b5ad;
+}
+
+
+/* ===== Notification Bell & Profile ("S") Icon ===== */
+.navbar .icon-button {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(31, 58, 52, 0.18) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #1f3a34 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(23, 45, 40, 0.05) !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar .icon-button:hover {
+  background: #2e8b6f !important;
+  border-color: #2e8b6f !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Profile Pill Wrapper */
+.navbar .profile {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 46px !important;
+  padding: 4px 12px 4px 5px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(31, 58, 52, 0.18) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #1f3a34 !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(23, 45, 40, 0.05) !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navbar .profile:hover,
+.navbar .profile[aria-expanded="true"] {
+  background: #ffffff !important;
+  border-color: #2e8b6f !important;
+  box-shadow: 0 0 0 3px rgba(46, 139, 111, 0.12) !important;
+}
+
+/* Circular "S" Avatar */
+.navbar .profile-avatar {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #2e8b6f 0%, #1f3a34 100%) !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  flex-shrink: 0;
+}
+
+/* Dark Theme */
+body.dark-theme .navbar .icon-button,
+body.dark-theme .navbar .profile,
+[data-theme="dark"] .navbar .icon-button,
+[data-theme="dark"] .navbar .profile {
+  background: rgba(20, 35, 30, 0.92) !important;
+  border-color: rgba(110, 203, 168, 0.24) !important;
+  color: #e6f2ee !important;
+}
+
+body.dark-theme .navbar .icon-button:hover,
+[data-theme="dark"] .navbar .icon-button:hover {
+  background: #2e8b6f !important;
+  color: #ffffff !important;
+}
+
+
+/* ===== Smooth Navbar Animations ===== */
+
+/* 1. Navbar Slide-Down on Page Load */
+@keyframes navbarSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar {
+  animation: navbarSlideDown 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2. Page Title Subtle Fade-In */
+.navbar h2,
+.navbar p {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* 3. Notification Bell Gentle Ring on Hover */
+@keyframes bellRing {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(12deg); }
+  50% { transform: rotate(-10deg); }
+  75% { transform: rotate(6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.navbar .icon-button {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.navbar .icon-button:hover svg {
+  animation: bellRing 0.55s ease-in-out;
+}
+
+.navbar .icon-button:active {
+  transform: scale(0.94);
+}
+
+/* 4. Profile Pill & Avatar Hover + Chevron Rotate */
+.navbar .profile {
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.navbar .profile:hover .profile-avatar {
+  transform: scale(1.07);
+}
+
+.navbar .profile-avatar {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.navbar .profile svg {
+  transition: transform 0.25s ease;
+}
+
+.navbar .profile[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* 5. Profile Dropdown Smooth Fade + Scale In */
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.profile-dropdown {
+  transform-origin: top right;
+  animation: dropdownFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dropdown-item {
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  transform: translateX(4px);
+}
+
+/* Accessibility: Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .profile-dropdown,
+  .navbar .icon-button:hover svg {
+    animation: none !important;
+  }
+}
+
+/* ===== Animated Navbar Bottom Border ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  border-bottom: none !important; 
+}
+
+.navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(46, 139, 111, 0.15) 0%,
+    #2e8b6f 35%,
+    #6ecba8 50%,
+    #2e8b6f 65%,
+    rgba(46, 139, 111, 0.15) 100%
+  );
+  background-size: 200% 100%;
+  animation: navbarBorderFlow 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes navbarBorderFlow {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Dark Theme */
+body.dark-theme .navbar::after,
+[data-theme="dark"] .navbar::after {
+  background: linear-gradient(
+    90deg,
+    rgba(110, 203, 168, 0.12) 0%,
+    #2e8b6f 35%,
+    #6ecba8 50%,
+    #2e8b6f 65%,
+    rgba(110, 203, 168, 0.12) 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .navbar::after {
+    animation: none;
+  }
+}
