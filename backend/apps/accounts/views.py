@@ -1,13 +1,14 @@
 
 import os
 import traceback
+import requests as http_requests
 
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.utils.text import slugify
 
-from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
+from google.auth.transport.requests import Request as GoogleRequest
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -18,6 +19,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from .models import UserProfile
 
+
 User = get_user_model()
 
 
@@ -26,61 +28,62 @@ class GoogleLoginView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
+
         credential = request.data.get("credential")
-        client_id = os.getenv("GOOGLE_CLIENT_ID")
+        client_id = os.getenv("GOOGLE_CLIENT_ID", "").strip()
 
-        # Check Google Client ID
         if not client_id:
-            print("GOOGLE LOGIN ERROR: Client ID is missing")
-
             return Response(
                 {"detail": "Google Client ID is not configured."},
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            )
-
-        client_id = client_id.strip()
-
-        # Safe debugging logs
-        print("GOOGLE CLIENT ID EXISTS:", bool(client_id))
-        print("GOOGLE CLIENT ID LENGTH:", len(client_id))
-        print(
-            "GOOGLE CLIENT ID ENDS CORRECTLY:",
-            client_id.endswith(".apps.googleusercontent.com")
-        )
-
-        if not client_id.endswith(".apps.googleusercontent.com"):
-            return Response(
-                {"detail": "Invalid Google Client ID configuration."},
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
 
         if not credential:
             return Response(
                 {"detail": "Google credential is required."},
-                status=status.HTTP_400_BAD_REQUEST,
+                status=status.HTTP_400_BAD_REQUEST
             )
 
         try:
-            # Verify Google ID token
+            # Create a separate HTTP session.
+            # Disable environment proxy settings to avoid malformed proxy errors.
+            session = http_requests.Session()
+            session.trust_env = False
+
+            google_request = GoogleRequest(session=session)
+
+            # Verify Google ID token.
             google_user = id_token.verify_oauth2_token(
                 credential,
-                google_requests.Request(),
-                audience=client_id,
+                google_request,
+                audience=client_id
             )
 
-            email = google_user.get("email")
+            # Validate Google token issuer.
+            issuer = google_user.get("iss")
+
+            if issuer not in [
+                "accounts.google.com",
+                "https://accounts.google.com"
+            ]:
+                return Response(
+                    {"detail": "Invalid Google token issuer."},
+                    status=status.HTTP_401_UNAUTHORIZED
+                )
+
+            email = google_user.get("email", "").lower().strip()
             email_verified = google_user.get("email_verified", False)
 
             if not email or not email_verified:
                 return Response(
                     {"detail": "Google email is not verified."},
-                    status=status.HTTP_401_UNAUTHORIZED,
+                    status=status.HTTP_401_UNAUTHORIZED
                 )
 
             first_name = google_user.get("given_name", "")
             last_name = google_user.get("family_name", "")
 
-            # Create or retrieve user
+            # Create or retrieve user.
             with transaction.atomic():
 
                 user = User.objects.filter(
@@ -88,47 +91,48 @@ class GoogleLoginView(APIView):
                 ).first()
 
                 if user is None:
-                    base_username = slugify(
-                        email.split("@")[0]
-                    )[:120] or "smartbiz-user"
 
+                    base_username = slugify(email.split("@")[0]) or "user"
                     username = base_username
                     counter = 1
 
-                    while User.objects.filter(
-                        username=username
-                    ).exists():
-                        username = f"{base_username}-{counter}"
+                    while User.objects.filter(username=username).exists():
+                        username = f"{base_username}{counter}"
                         counter += 1
 
                     user = User.objects.create_user(
                         username=username,
                         email=email,
                         first_name=first_name,
-                        last_name=last_name,
+                        last_name=last_name
                     )
 
                     user.set_unusable_password()
                     user.save()
 
-                if not user.is_active:
-                    return Response(
-                        {"detail": "This account is inactive."},
-                        status=status.HTTP_403_FORBIDDEN,
-                    )
+                else:
+                    updated = False
 
-                UserProfile.objects.get_or_create(
-                    user=user,
-                    defaults={"role": "owner"},
-                )
+                    if not user.first_name and first_name:
+                        user.first_name = first_name
+                        updated = True
 
-                # Generate JWT tokens
-                refresh = RefreshToken.for_user(user)
+                    if not user.last_name and last_name:
+                        user.last_name = last_name
+                        updated = True
 
-            print("GOOGLE LOGIN SUCCESS")
+                    if updated:
+                        user.save()
+
+                # Create profile if it does not exist.
+                UserProfile.objects.get_or_create(user=user)
+
+            # Generate JWT tokens.
+            refresh = RefreshToken.for_user(user)
 
             return Response(
                 {
+                    "detail": "Google login successful.",
                     "access": str(refresh.access_token),
                     "refresh": str(refresh),
                     "user": {
@@ -136,30 +140,20 @@ class GoogleLoginView(APIView):
                         "username": user.username,
                         "email": user.email,
                         "first_name": user.first_name,
-                        "last_name": user.last_name,
-                    },
+                        "last_name": user.last_name
+                    }
                 },
-                status=status.HTTP_200_OK,
+                status=status.HTTP_200_OK
             )
 
-        except ValueError as error:
-            print("GOOGLE TOKEN VERIFICATION ERROR:", str(error))
+        except Exception as e:
+
+            print("GOOGLE LOGIN ERROR:", repr(e))
             traceback.print_exc()
 
             return Response(
                 {
                     "detail": "Invalid or expired Google login. Please try again."
                 },
-                status=status.HTTP_401_UNAUTHORIZED,
-            )
-
-        except Exception as error:
-            print("GOOGLE LOGIN ERROR:", str(error))
-            traceback.print_exc()
-
-            return Response(
-                {
-                    "detail": "Google login failed. Please try again."
-                },
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                status=status.HTTP_401_UNAUTHORIZED
             )
