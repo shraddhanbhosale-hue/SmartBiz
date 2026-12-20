@@ -2,3 +2,5 @@
 google-genai
 
 djangorestframework-simplejwt
+
+gunicorn
